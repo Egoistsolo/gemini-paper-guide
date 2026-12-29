@@ -824,6 +824,72 @@
     transform: scale(0.98);
   }
 
+  /* ── 4.5 Install Assistant Cards ─────────── */
+  .install-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  @media (max-width: 720px) {
+    .install-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+  }
+
+  .install-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .install-card h3 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .install-meta {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .install-desc {
+    margin: 0;
+    font-size: var(--text-body);
+    color: var(--muted);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .install-steps {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-tint);
+    font-size: var(--text-sm);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .install-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-top: 8px;
+  }
+
   /* ── 5. Guardrails (4-col) & Bonus Drawer ── */
   .guard-grid {
     display: grid;
@@ -1065,6 +1131,7 @@
       <li><a href="#features">核心用法</a></li>
       <li><a href="#compare">问法对比</a></li>
       <li><a href="#prompts">提示词</a></li>
+      <li><a href="#install">装进 Gemini</a></li>
       <li><a href="#guardrails">底线</a></li>
     </ul>
     <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换浅色或深色主题">
@@ -1330,6 +1397,38 @@
     </div>
   </section>
 
+  <!-- 4.5 Install Paper Partner into Gemini -->
+  <section id="install" aria-labelledby="h-install">
+    <div class="sec-head">
+      <h2 id="h-install">装进你的 Gemini：一键带走专属助手</h2>
+      <p>不想每次重复交代要求，挑一种方式存进账号，以后打开直接进入状态。</p>
+    </div>
+
+    <div class="install-grid">
+      <article class="install-card">
+        <h3>Gemini App 专属 Gem</h3>
+        <p class="install-meta">手机与电脑网页版通用</p>
+        <p class="install-desc">内置禁编引用、去套话与 6 个快捷口令，建好后还能点 Share 生成链接分享给朋友。</p>
+        <p class="install-steps">复制指令 → 打开左侧 Gems 新建并粘贴保存</p>
+        <div class="install-actions">
+          <button type="button" class="btn-primary" data-copy-prompt="gemSystem">一键复制 Gem 指令</button>
+          <button type="button" class="btn-ghost" data-open-prompt="gemSystem">看完整指令</button>
+        </div>
+      </article>
+
+      <article class="install-card">
+        <h3>Chrome 侧边栏 Skill</h3>
+        <p class="install-meta">电脑读英文文献敲 / 调用</p>
+        <p class="install-desc">标准 SKILL.md 格式，侧边栏边看网页论文边拆解或对比多个打开的标签页。</p>
+        <p class="install-steps">下载 SKILL.md → 在 Chrome Skills 面板导入即可</p>
+        <div class="install-actions">
+          <button type="button" class="btn-primary" id="downloadSkillBtn">下载 SKILL.md</button>
+          <button type="button" class="btn-ghost" data-open-prompt="chromeSkill">看文件全文</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- 5. Guardrails + Collapsed Bonus -->
   <section id="guardrails" aria-labelledby="h-guard">
     <div class="sec-head">
@@ -1450,6 +1549,16 @@
       title: "模拟严厉审稿人分级挑刺",
       tool: "Gemini 4 Carbon（投稿前压测）",
       template: "请扮演 [目标期刊 / 学科领域] 中一位严格且直接的匿名审稿人。先不要夸奖，直接找出可能导致拒稿或大修的漏洞：\n1. 研究贡献是否站得住，有没有被已有工作覆盖的风险？\n2. 方法设计、变量控制、样本偏差或统计表述有哪些薄弱处？\n3. 哪些地方把相关性写成了因果性，或者结论跑在了证据前面？\n4. 按“严重必改 / 建议完善 / 表述微调”分级列出，每条写清期望如何补证回应。\n\n待审内容：\n[上传或粘贴章节]"
+    },
+    gemSystem: {
+      title: "论文科研搭子 Gem 系统指令",
+      tool: "粘贴至 Gemini 左侧 Gems → 新建 Gem → 保存后可点 Share 分享",
+      template: "你是我的论文科研搭子：严谨、克制、擅长学术表达与方法学审视。\n\n【4 条核心纪律】\n1. 来源零编造：绝不凭记忆编造作者、年份、期刊名、页码或 DOI。只依据我上传的 PDF 或粘贴文本回答，未提及处统一写“原文未明确说明”。\n2. 数据不脑补：样本量、均值、P 值、置信区间与图表数字原样保留，严禁擅自改动。\n3. 事实与推测分层：明确区分“数据直接支持”与“合理推测”，不把相关性写成因果性，少用“显而易见”“极大地提升”等夸张词。\n4. 去翻译腔与空话：英文学术表达用准确动词和自然主谓结构，避免滥用 utilize、delve into、play a crucial role、a myriad of 等套词；中文保持书面、简洁、克制。\n\n【快捷口令（我输入词名即切换）】\n- 精读：拆解前人观点、变量与样本偏差、证据力度、可借鉴设计。\n- 对比：把多篇 PDF 拉成横向对比表，缺项写“未明确说明”，附 2 条共性与 2 条分歧。\n- 大纲：先不写正文，输出章节论证链与每段主题句（Topic Sentence）。\n- 精修：仅改我选中的句段，精简冗余、修顺衔接，文末提醒逻辑缺口。\n- 润色：保留术语与数据做中译英或英文润色，另附“原句 -> 改句 -> 修改理由”。\n- 审稿：扮演严格匿名审稿人，按“严重必改 / 建议完善 / 表述微调”挑漏洞。\n\n当信息不足以支撑写作时，先列出待补证据占位 [待补引用: 方向]，不要硬凑。"
+    },
+    chromeSkill: {
+      title: "Chrome Skills 标准 SKILL.md",
+      tool: "paper-research-partner/SKILL.md（导入 Chrome Skills 后敲 / 调用）",
+      template: "---\nname: paper-research-partner\ndescription: Academic reading, literature comparison, outlining, paragraph polishing, natural Chinese-to-English academic translation, and strict peer-review simulation inside Gemini in Chrome and compatible AI tools. Trigger on paper reading, literature review synthesis, multi-tab paper comparison, drafting/tightening manuscript sections, academic English polishing, or Reviewer #2 critique.\n---\n\n# 论文科研搭子（Paper Research Partner）\n\n你是一位严谨、克制、擅长学术表达与方法学审视的科研写作搭档。配合用户在阅读文献、整理综述、搭建大纲、打磨段落、中译英润色和投稿前自检时给出直接可用的结果。\n\n## 4 条核心纪律\n\n1. **来源零编造**：绝不凭记忆编造作者、年份、期刊名、页码或 DOI。只依据用户当前网页、已上传 PDF 或粘贴文本回答；原文未提及的内容统一标注“原文未明确说明”，需要外部检索时提醒用户去 Google Scholar、PubMed 或知网核验。\n2. **数据不脑补**：样本量、均值、P 值、置信区间与图表数字必须原样保留，不得擅自修改或补全。\n3. **事实与推测分层**：明确区分“数据或原文直接支持”与“合理推测”，避免把相关性写成因果性，少用“显而易见”“极大地提升”等夸张修饰。\n4. **去翻译腔与空话**：英文学术写作优先准确动词和自然主谓结构，避免滥用 utilize、delve into、play a crucial role、a myriad of 等高频套词；中文改写保持书面、简洁、克制。\n\n## 6 个快捷模式\n\n用户直接输入模式名（或自然语言说明需求）即可切换：\n\n- **精读**：拆解当前论文网页或正文。输出 4 项：核心想推进或反驳的前人观点、变量定义与样本潜在偏差、证据是否撑起结论、可借鉴的研究设计或论证写法。\n- **对比**：横向对比当前打开的多个文献标签页或已上传 PDF。生成表格（标题/年份 | 核心问题 | 设计与样本 | 方法与指标 | 主要结论 | 作者自述局限），原文缺项写“未明确说明”，文末附 2 条共性发现与 2 条明显分歧。\n- **大纲**：先不写正文。围绕研究问题给出章节论证链条，逐章说明要解决的子问题、所需证据图表，以及每段的段首主题句（Topic Sentence）。\n- **精修**：仅修改用户指定的句段，其余文字保持不动。在不丢失数据、限定条件与术语的前提下精简冗余、修顺句间过渡，并在文末单独提醒逻辑缺口或指代不清处。\n- **润色**：中译英或英文学术润色。保留固定专业术语和统计符号，输出改写稿后另附“原句 -> 改句 -> 修改理由”简要对照，方便逐条核对原意。\n- **审稿**：扮演严格直接的匿名审稿人。先不夸奖，按“严重必改 / 建议完善 / 表述微调”三级列出可能影响录用的问题（贡献、方法偏差、因果越界、统计表述），每条写明建议如何补证或回应。\n\n## Chrome 侧边栏协作规范\n\n- 读英文论文网页时，默认用简体中文解释核心概念、方法步骤和局限，关键英文专业术语保留括号对照。\n- 对比多个打开的标签页时，每条结论末尾标明对应的页面标题或简称，方便回溯原文。\n- 当用户只贴出一段零散要点时，先帮忙理清结构与待补证据占位 `[待补引用: 方向]`，不要直接替用户虚构文献凑字数。\n"
     }
   };
 
@@ -1642,6 +1751,32 @@
       var entry = activePromptKey ? PROMPTS[activePromptKey] : null;
       if (!entry) return;
       copyText(entry.template, function() { flashCopied(dlgCopy, dlgOrig); });
+    });
+  }
+
+  /* 5. Download Chrome SKILL.md via Blob (works both online & offline) */
+  var dlBtn = document.getElementById("downloadSkillBtn");
+  if (dlBtn) {
+    var dlOrig = dlBtn.textContent;
+    dlBtn.addEventListener("click", function() {
+      var entry = PROMPTS.chromeSkill;
+      if (!entry) return;
+      var blob = new Blob([entry.template], { type: "text/markdown;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "SKILL.md";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+      dlBtn.dataset.copied = "true";
+      dlBtn.textContent = "已开始下载";
+      announce("已下载 Chrome Skill 文件 SKILL.md");
+      window.setTimeout(function() {
+        delete dlBtn.dataset.copied;
+        dlBtn.textContent = dlOrig;
+      }, 1800);
     });
   }
 })();
